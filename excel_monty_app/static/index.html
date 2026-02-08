@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Analyst with Monty</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .log-container { border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: scroll; margin-top: 10px; background: #f9f9f9; }
+        .log-entry { margin-bottom: 5px; }
+        .log-type-log { color: #666; }
+        .log-type-code { color: #00f; font-family: monospace; white-space: pre-wrap; background: #eef; padding: 5px; }
+        .log-type-result { color: #060; font-family: monospace; white-space: pre-wrap; background: #efe; padding: 5px; }
+        .log-type-answer { color: #000; font-weight: bold; background: #ffeb3b; padding: 5px; }
+        .log-type-error { color: #f00; }
+        #chat-input { width: 100%; padding: 10px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Excel Analyst (Monty)</h1>
+
+    <div id="upload-section">
+        <input type="file" id="file-input">
+        <button onclick="uploadFile()">Upload Excel</button>
+    </div>
+
+    <div id="chat-section" style="display:none;">
+        <h3>Chat with your Data</h3>
+        <div id="logs" class="log-container"></div>
+        <input type="text" id="chat-input" placeholder="Ask a question about the data..." onkeydown="if(event.key === 'Enter') sendMessage()">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
