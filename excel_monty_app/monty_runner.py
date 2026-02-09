@@ -40,15 +40,8 @@ EXTERNAL_FUNCTIONS = {
 async def run_monty_code(code: str, filepath: str) -> Any:
     """
     Executes the given python code in a sandboxed Monty environment.
-    The code has access to the excel operations via `filepath`.
     """
-
     try:
-        # Wrap the code in an async function to allow await usage if needed?
-        # Monty supports top-level await if configured? Or is it implicit in async run?
-        # The example shows top level await in `code`.
-        # However, the type checker needs to know `filepath` exists.
-
         m = pydantic_monty.Monty(
             code,
             inputs=['filepath'],
@@ -65,5 +58,4 @@ async def run_monty_code(code: str, filepath: str) -> Any:
         )
         return output
     except Exception as e:
-        # Return the error string so the LLM can see it
         return f"Error executing code: {str(e)}"
